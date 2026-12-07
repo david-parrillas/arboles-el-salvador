@@ -25,13 +25,13 @@ const { title, description, eyebrow, volverA, fondo = 'bg-crema' } = Astro.props
     <section class="mx-auto max-w-7xl px-4 sm:px-6" aria-labelledby="pagina-titulo">
       <a
         href={ruta(`#${volverA}`)}
-        class="inline-flex items-center gap-1.5 text-sm font-semibold text-olivo hover:underline"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-marino hover:underline"
       >
         <Flecha direccion="atras" /> Volver al inicio
       </a>
       <div class="mt-6 mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
         <div>
-          <p class="eyebrow text-olivo">{eyebrow}</p>
+          <p class="eyebrow text-marino">{eyebrow}</p>
           <h1 id="pagina-titulo" class="titulo mt-4 text-[clamp(3rem,7vw,6rem)]">
             <slot name="titulo" />
           </h1>
@@ -42,7 +42,7 @@ const { title, description, eyebrow, volverA, fondo = 'bg-crema' } = Astro.props
           </p>
           <a
             href={enlaces.solicitudArboles}
-            class="mt-6 inline-flex rounded-full bg-olivo px-7 py-4 font-bold text-white transition hover:bg-verde"
+            class="mt-6 inline-flex rounded-full bg-marino px-7 py-4 font-bold text-white transition hover:bg-marino-700"
           >
             Solicitar plantas <Flecha class="ml-1.5 size-[1em] align-[-0.125em]" />
           </a>

@@ -47,7 +47,7 @@ function Selector(props: {
         value={props.valor ?? ''}
         disabled={props.deshabilitado}
         onChange={(e) => props.onCambiar(e.target.value ? Number(e.target.value) : null)}
-        className="w-full cursor-pointer rounded-full border border-marino/15 bg-white px-5 py-3.5 text-marino focus:border-olivo focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full cursor-pointer rounded-full border border-marino/15 bg-white px-5 py-3.5 text-marino focus:border-marino focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
       >
         <option value="">{props.todos}</option>
         {props.opciones.map((o) => (
@@ -131,7 +131,7 @@ function ViverosExplorer({ inicial }: Props) {
         <p className="text-sm text-marino/60" aria-live="polite">
           {filtrados.length} {filtrados.length === 1 ? 'vivero' : 'viveros'}
           {hayFiltros && (
-            <button type="button" onClick={limpiar} className="ml-3 font-semibold text-olivo hover:underline">
+            <button type="button" onClick={limpiar} className="ml-3 font-semibold text-marino hover:underline">
               Limpiar filtros
             </button>
           )}
@@ -180,7 +180,7 @@ function ViverosExplorer({ inicial }: Props) {
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             placeholder={conUbicacion ? 'Nombre del vivero…' : 'Busca por municipio o departamento…'}
-            className="w-full rounded-full border border-marino/15 bg-white px-5 py-3.5 text-marino placeholder:text-marino/40 focus:border-olivo focus:outline-none"
+            className="w-full rounded-full border border-marino/15 bg-white px-5 py-3.5 text-marino placeholder:text-marino/40 focus:border-marino focus:outline-none"
           />
         </label>
       </div>
@@ -200,7 +200,7 @@ function ViverosExplorer({ inicial }: Props) {
               >
                 <span className="font-bold text-marino">{nombreCorto(v.nombre)}</span>
                 <span className="mt-1 text-sm text-marino/70">{v.direccion ?? 'Dirección no disponible'}</span>
-                {v.ubicacion && <span className="mt-2 text-xs font-semibold text-olivo">{territorios(v)}</span>}
+                {v.ubicacion && <span className="mt-2 text-xs font-semibold text-marino">{territorios(v)}</span>}
                 {!v.coordenadas && <span className="mt-2 text-xs text-marino/60">Sin ubicación en el mapa</span>}
               </button>
             </li>

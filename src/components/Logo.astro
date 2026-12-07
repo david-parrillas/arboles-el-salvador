@@ -1,23 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import logoClaro from '../assets/logo/claro.png';
-import logoClaroSinLema from '../assets/logo/claro-sin-lema.png';
-import logoOriginal from '../assets/logo/original.png';
-import logoOriginalSinLema from '../assets/logo/original-sin-lema.png';
+import logoCrema from '../assets/logo/crema.png';
+import logoCremaSinLema from '../assets/logo/crema-sin-lema.png';
+import logoAzul from '../assets/logo/azul.png';
+import logoAzulSinLema from '../assets/logo/azul-sin-lema.png';
 
-// "claro" es el logo oficial con el texto azul marino recoloreado para fondos oscuros.
+// El logo va siempre a un solo color (indicación de Comunicaciones):
+// "azul" (#27295c, el azul del logo) para fondos claros y "crema" para fondos oscuros.
 interface Props {
-  variante?: 'claro' | 'original';
+  variante?: 'azul' | 'crema';
   lema?: boolean;
   class?: string;
   loading?: 'eager' | 'lazy';
 }
 
-const { variante = 'claro', lema = false, class: className = '', loading = 'lazy' } = Astro.props;
+const { variante = 'azul', lema = false, class: className = '', loading = 'lazy' } = Astro.props;
 
 const fuentes = {
-  claro: lema ? logoClaro : logoClaroSinLema,
-  original: lema ? logoOriginal : logoOriginalSinLema,
+  azul: lema ? logoAzul : logoAzulSinLema,
+  crema: lema ? logoCrema : logoCremaSinLema,
 };
 ---
 

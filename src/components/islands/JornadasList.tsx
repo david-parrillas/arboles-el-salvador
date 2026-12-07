@@ -65,7 +65,7 @@ function JornadasList({ inicial }: Props) {
                   <h3 className="text-3xl titulo text-balance transition group-hover:translate-x-2 md:text-4xl">
                     {j.titulo}
                   </h3>
-                  <p className="mt-2 font-semibold text-olivo first-letter:uppercase">
+                  <p className="mt-2 font-semibold text-marino first-letter:uppercase">
                     {rangoFechas(inicio, new Date(j.fin))}
                   </p>
                   <ul className="mt-4 flex flex-wrap gap-2" aria-label="Lugares">
@@ -91,7 +91,7 @@ function JornadasList({ inicial }: Props) {
                   </ul>
                   {j.descripcion.trim() && (
                     <details className="group/detalle mt-4">
-                      <summary className="w-fit cursor-pointer list-none rounded-full font-semibold text-olivo underline decoration-pasto decoration-2 underline-offset-4 hover:decoration-olivo [&::-webkit-details-marker]:hidden">
+                      <summary className="w-fit cursor-pointer list-none rounded-full font-semibold text-marino underline decoration-pasto decoration-2 underline-offset-4 hover:decoration-marino [&::-webkit-details-marker]:hidden">
                         <span className="group-open/detalle:hidden">Ver más sobre la jornada</span>
                         <span className="hidden group-open/detalle:inline">Ver menos</span>
                       </summary>

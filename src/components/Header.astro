@@ -8,7 +8,7 @@ import Logo from './Logo.astro';
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-marino/10 bg-white/80 py-2.5 shadow-[0_8px_30px_-12px_rgb(39_41_92/0.25)] pr-2.5 pl-6 backdrop-blur-xl">
     <a href={ruta()} class="shrink-0" aria-label="Inicio">
       <!-- Las hojas ocupan el 42 % superior: se sube la imagen para centrar el texto con el menú. -->
-      <Logo variante="original" class="h-9 -translate-y-[20%] sm:h-10" loading="eager" />
+      <Logo variante="azul" class="h-9 -translate-y-[20%] sm:h-10" loading="eager" />
     </a>
 
     <nav aria-label="Principal" class="hidden lg:block">
@@ -29,7 +29,7 @@ import Logo from './Logo.astro';
     <div class="flex items-center gap-2">
       <a
         href={enlaces.solicitudArboles}
-        class="group inline-flex items-center gap-2 rounded-full bg-olivo px-4 py-2.5 text-sm font-bold text-white transition hover:bg-verde sm:px-5"
+        class="group inline-flex items-center gap-2 rounded-full bg-marino px-4 py-2.5 text-sm font-bold text-white transition hover:bg-marino-700 sm:px-5"
       >
         <span class="hidden sm:inline">Solicitar plantas</span>
         <span class="sm:hidden">Solicitar</span>

@@ -1,21 +1,56 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource/instrument-serif/400-italic.css';
+
+/* Tipografía institucional según la Guía de diseño UI del Gobierno de El Salvador:
+   Museo Sans como principal y Open Sans como respaldo. Se usan sobre todo Light (300) y Bold (700). */
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('../assets/fonts/museo-sans-300.woff2') format('woff2');
+  font-weight: 100 399;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('../assets/fonts/museo-sans-300-italic.woff2') format('woff2');
+  font-weight: 100 399;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('../assets/fonts/museo-sans-500.woff2') format('woff2');
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('../assets/fonts/museo-sans-700.woff2') format('woff2');
+  font-weight: 600 749;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Museo Sans';
+  src: url('../assets/fonts/museo-sans-900.woff2') format('woff2');
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   --font-sans:
-    'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Museo Sans', 'Open Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Noto Color Emoji';
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
 
   /* Línea gráfica oficial de Árboles para El Salvador:
-     #f0ff5f #27295c #3e5926 #aacb41 #2f8944 (+ rosado del maquilishuat, árbol nacional).
+     #f0ff5f #27295c #034530 #aacb41 #2f8944 (+ rosado del maquilishuat, árbol nacional).
      Los "-50/-200/-300" son tintes de esos colores mezclados con blanco. */
   --color-marino: #27295c;
   --color-marino-700: #33366f;
   --color-lima: #f0ff5f;
   --color-lima-300: #f6ff9e;
-  --color-olivo: #3e5926;
+  --color-olivo: #034530; /* solo en ilustraciones (troncos); botones y acentos usan el azul marino */
   --color-verde: #2f8944;
   --color-verde-50: #eaf3ec;
   --color-pasto: #aacb41;
@@ -100,19 +135,22 @@
   body {
     overflow-x: clip;
     @apply bg-crema font-sans text-marino antialiased;
-    font-optical-sizing: auto;
   }
   ::selection {
     @apply bg-lima text-marino;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-olivo;
+    @apply outline-2 outline-offset-4 outline-marino;
   }
 }
 
 @utility titulo {
-  font-variation-settings: 'wdth' 85;
-  @apply leading-[0.88] font-extrabold tracking-[-0.035em];
+  @apply leading-[0.95] font-bold tracking-[-0.02em];
+}
+
+/* Palabra destacada dentro de un título: contraste Bold / Light de Museo Sans. */
+@utility destacado {
+  @apply font-light tracking-[-0.01em] text-verde not-italic;
 }
 
 @utility eyebrow {

@@ -21,6 +21,8 @@ const { title, description } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={ruta('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={ruta('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={ruta('apple-touch-icon.png')} />
     {esPrototipo && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{title}</title>

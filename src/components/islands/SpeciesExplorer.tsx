@@ -67,7 +67,7 @@ function SpeciesExplorer({ inicial }: Props) {
               setLimite(POR_PAGINA);
             }}
             placeholder="Busca por nombre común o científico: cedro, Swietenia…"
-            className="w-full rounded-full border-2 border-marino/15 bg-white py-4 pr-5 pl-13 text-lg text-marino placeholder:text-marino/40 focus:border-olivo focus:outline-none"
+            className="w-full rounded-full border-2 border-marino/15 bg-white py-4 pr-5 pl-13 text-lg text-marino placeholder:text-marino/40 focus:border-marino focus:outline-none"
           />
         </label>
         <button
@@ -76,7 +76,7 @@ function SpeciesExplorer({ inicial }: Props) {
           onClick={() => setSoloDisponibles((v) => !v)}
           className={`rounded-full border-2 px-6 py-4 font-semibold transition ${
             soloDisponibles
-              ? 'border-olivo bg-olivo text-white'
+              ? 'border-marino bg-marino text-white'
               : 'border-marino/15 bg-white text-marino hover:border-marino'
           }`}
         >
@@ -122,12 +122,12 @@ function SpeciesExplorer({ inicial }: Props) {
               )}
               <h3 className="text-xl leading-tight font-bold text-balance text-marino">{e.nombreComun}</h3>
               {e.nombreCientifico && (
-                <p className="mt-1 font-serif text-lg text-marino/60 italic">{e.nombreCientifico}</p>
+                <p className="mt-1 text-lg font-light text-marino/60 italic">{e.nombreCientifico}</p>
               )}
               <div className="mt-auto pt-6">
                 <p
                   className={`w-fit rounded-full px-3 py-1.5 text-sm font-semibold ${
-                    e.viveros > 0 ? 'bg-verde-50 text-olivo' : 'bg-marino/5 text-marino/60'
+                    e.viveros > 0 ? 'bg-verde-50 text-marino' : 'bg-marino/5 text-marino/60'
                   }`}
                 >
                   {e.viveros > 0
