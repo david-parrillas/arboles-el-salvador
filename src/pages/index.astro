@@ -3,7 +3,6 @@ import Flecha from '../components/Flecha.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/sections/Hero.astro';
-import MarqueeEspecies from '../components/sections/MarqueeEspecies.astro';
 import Proyecto from '../components/sections/Proyecto.astro';
 import Voluntariado from '../components/sections/Voluntariado.astro';
 import { enlaces, ruta } from '../config/site';
@@ -22,10 +21,6 @@ const resumen = await cargarResumenSeguro();
   <Header />
   <main id="contenido">
     <Hero resumen={resumen} />
-
-    <div class="relative z-10 -mb-14">
-      <MarqueeEspecies especies={resumen?.especies ?? []} />
-    </div>
 
     <Proyecto />
 

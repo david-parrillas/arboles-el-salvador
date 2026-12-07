@@ -62,18 +62,12 @@
   --color-crema: #faf7ef;
   --color-cafe: #7a5236;
 
-  --animate-marquee: marquee 45s linear infinite;
   --animate-girar: girar 18s linear infinite;
   --animate-flotar: flotar 9s ease-in-out infinite;
   --animate-pulso: pulso 2s ease-out infinite;
   --animate-mecer: mecer 7s ease-in-out infinite;
   --animate-caer: caer 9s linear infinite;
 
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
   @keyframes girar {
     to {
       transform: rotate(360deg);
