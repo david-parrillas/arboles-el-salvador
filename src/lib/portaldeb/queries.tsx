@@ -2,9 +2,8 @@ import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-quer
 import { useEffect, useState, type ComponentType } from 'react';
 import { z } from 'zod';
 import { ruta } from '../../config/site';
-import type { Jornadas } from './jornadas';
 import type { Resumen } from './resumen';
-import { jornadaSchema, resumenSchema } from './schemas';
+import { resumenSchema } from './schemas';
 
 // Las islas piden al proxy del mismo origen (src/pages/api/), nunca al Portal:
 // el token solo existe en el servidor.
@@ -15,10 +14,6 @@ async function pedir<S extends z.ZodType>(path: string, schema: S): Promise<z.in
 }
 
 const cargarResumen = () => pedir('api/resumen', resumenSchema);
-const cargarJornadas = async (): Promise<Jornadas> => ({
-  lista: await pedir('api/jornadas', z.array(jornadaSchema)),
-  ejemplo: false,
-});
 
 // Cada isla de Astro es una raíz de React distinta, pero este módulo se
 // comparte entre ellas: todas usan la misma caché y el mismo fetch.
@@ -59,11 +54,4 @@ export function useResumen<K extends keyof Resumen>(clave: K, inicial: Resumen[K
     cargando: hidratado && query.isFetching,
     error: query.isError,
   };
-}
-
-/** Igual que useResumen, para el calendario de jornadas. */
-export function useJornadas(inicial: Jornadas | null) {
-  const query = useQuery({ queryKey: ['portaldeb', 'jornadas'], queryFn: cargarJornadas });
-  const hidratado = useHidratado();
-  return { datos: query.data ?? inicial, cargando: hidratado && query.isFetching };
 }

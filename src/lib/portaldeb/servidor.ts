@@ -1,17 +1,15 @@
 import { PORTALDEB_TOKEN, PORTALDEB_URL } from 'astro:env/server';
-import { jornadasEjemplo } from '../../data/jornadas-ejemplo';
 import { resumenEjemplo } from '../../data/resumen-ejemplo';
 
 // Solo servidor (build y proxy de src/pages/api/): lleva el token del Portal.
 // Ninguna isla ni módulo que importe una isla puede importar este archivo.
 
-export type RutaPortal = '/arboles/resumen' | '/arboles/jornadas';
+export type RutaPortal = '/arboles/resumen';
 
 const TIMEOUT_MS = 10_000;
 
 const datosDeEjemplo: Record<RutaPortal, unknown> = {
   '/arboles/resumen': resumenEjemplo,
-  '/arboles/jornadas': jornadasEjemplo,
 };
 
 export class PortalDebError extends Error {
