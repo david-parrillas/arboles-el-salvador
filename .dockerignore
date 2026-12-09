@@ -1,14 +1,25 @@
+# Solo entra al contexto lo necesario para compilar. certs/ y public/ (incluido public/docs/) sí entran.
 node_modules
 dist
 .astro
 .git
 .github
 .vscode
+.claude
+.devcontainer
+# Documentación del repo (no es public/docs/, que sí se publica: este patrón solo cubre la carpeta raíz).
+/docs
+README.md
+AGENTS.md
+# Nunca al contexto: secretos locales y llaves de cuentas de servicio.
 .env
 .env.*
 !.env.example
+gcp-*.json
 Dockerfile
 .dockerignore
+cloudbuild.yaml
+docker-compose*.yml
 npm-debug.log*
 pnpm-debug.log*
 .DS_Store

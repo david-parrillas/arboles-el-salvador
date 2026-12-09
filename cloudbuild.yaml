@@ -1,0 +1,98 @@
+# Compila la imagen, la sube a Artifact Registry y despliega en Cloud Run.
+#
+#   gcloud builds submit --config cloudbuild.yaml \
+#     --substitutions=_PROJECT_ID=mi-proyecto,_ARTIFACT_REPO=arboles,_SERVICE_ACCOUNT=run-arboles@mi-proyecto.iam.gserviceaccount.com,_SECRET_TOKEN=arboles-portaldeb-token
+#
+# Obligatorias (sin valor por defecto a propósito: si falta una, Cloud Build se niega a empezar en vez de
+# desplegar en un sitio equivocado): _PROJECT_ID, _ARTIFACT_REPO, _SERVICE_ACCOUNT, _SECRET_TOKEN.
+# Recursos y permisos que hay que crear antes: docs/despliegue-gcp.md.
+#
+# No hay Cloud SQL ni conector VPC: el sitio no tiene base de datos y PortalDEB se consulta por Internet.
+# Si algún día la salida tiene que ir por la red interna, añade --vpc-connector y --vpc-egress al deploy.
+
+substitutions:
+  _REGION: us-central1
+  _ARTIFACT_REPO_IMAGE_NAME: arboles-el-salvador
+  _SERVICE_NAME: arboles-el-salvador
+  _PORTALDEB_URL: https://portaldeb.marn.gob.sv
+  # Vacío = https://reforestacion.ambiente.gob.sv (valor por defecto de astro.config.mjs).
+  _SITE_URL: ''
+  # Cambiar a 'false' cuando el sitio deje de ser prototipo (quita el aviso y el noindex).
+  _PUBLIC_PROTOTIPO: 'true'
+
+# El token se lee de Secret Manager y solo existe como variable de entorno del paso de build.
+availableSecrets:
+  secretManager:
+    - versionName: projects/${_PROJECT_ID}/secrets/${_SECRET_TOKEN}/versions/latest
+      env: PORTALDEB_TOKEN
+
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    # BuildKit es necesario para el --secret y los --mount=type=cache del Dockerfile.
+    env:
+      - DOCKER_BUILDKIT=1
+    secretEnv: [PORTALDEB_TOKEN]
+    args:
+      - build
+      # "env=" pasa el token desde la variable del paso: nunca aparece en la línea de comandos ni en los logs.
+      - --secret=id=portaldeb_token,env=PORTALDEB_TOKEN
+      # Caché inline de la imagen :latest. Con varias etapas solo reutiliza las capas de la etapa final,
+      # y la etapa de compilación se rehace siempre (BUILD_ID), así que ahorra poco; el build dura unos minutos.
+      - --build-arg=BUILDKIT_INLINE_CACHE=1
+      - --cache-from=${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:latest
+      - --build-arg=BUILD_ID=$BUILD_ID
+      - --build-arg=PORTALDEB_URL=${_PORTALDEB_URL}
+      - --build-arg=SITE_URL=${_SITE_URL}
+      - --build-arg=PUBLIC_PROTOTIPO=${_PUBLIC_PROTOTIPO}
+      # Se etiqueta con el BUILD_ID (siempre existe, también con "gcloud builds submit" sin git) y con :latest.
+      - -t=${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:$BUILD_ID
+      - -t=${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:latest
+      - .
+
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - --all-tags
+      - ${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}
+
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE_NAME}
+      # Se despliega la etiqueta del build, no :latest, para que cada revisión apunte a una imagen exacta.
+      - --image=${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:$BUILD_ID
+      - --project=${_PROJECT_ID}
+      - --region=${_REGION}
+      - --platform=managed
+      - --execution-environment=gen2
+      # Solo se entra por el balanceador (dominio, certificado y, si se quiere, Cloud Armor); la URL *.run.app
+      # queda cerrada. --allow-unauthenticated hace falta igual porque el sitio es público.
+      - --ingress=internal-and-cloud-load-balancing
+      - --allow-unauthenticated
+      - --service-account=${_SERVICE_ACCOUNT}
+      - --port=8080
+      # PORTALDEB_URL es pública; el token entra como secreto (la cuenta de servicio necesita secretAccessor).
+      # Cloud Run lee la versión al arrancar cada instancia: tras rotar el token, despliega de nuevo.
+      - --set-env-vars=PORTALDEB_URL=${_PORTALDEB_URL}
+      - --set-secrets=PORTALDEB_TOKEN=${_SECRET_TOKEN}:latest
+      # Sirve HTML ya generado y dos JSON en caché de memoria: 1 vCPU / 512 MiB sobra (512 MiB es el mínimo
+      # de gen2). Con 80 peticiones por instancia, 10 instancias aguantan mucho más que el tráfico esperado.
+      - --cpu=1
+      - --memory=512Mi
+      - --concurrency=80
+      - --min-instances=0
+      - --max-instances=10
+      # Acorta el arranque en frío, que con min-instances=0 sufre la primera visita tras un rato sin tráfico.
+      - --cpu-boost
+
+images:
+  - ${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:$BUILD_ID
+  - ${_REGION}-docker.pkg.dev/${_PROJECT_ID}/${_ARTIFACT_REPO}/${_ARTIFACT_REPO_IMAGE_NAME}:latest
+
+options:
+  logging: CLOUD_LOGGING_ONLY
