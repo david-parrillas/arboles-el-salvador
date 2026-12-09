@@ -15,8 +15,6 @@ export const esPrototipo = import.meta.env.PUBLIC_PROTOTIPO !== 'false';
 
 export const enlaces = {
   solicitudArboles: `${PORTAL_PUBLICO}/public/viveros/solicitud/form`,
-  // TODO: el formulario de voluntarios aún no existe en PortalDEB.
-  voluntarios: `${PORTAL_PUBLICO}/public/voluntarios/form`,
   guiaReforestacion: ruta('docs/guia-reforestacion.pdf'),
 } as const;
 

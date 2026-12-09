@@ -41,14 +41,13 @@ pnpm preview    # sirve dist/
 2. **En el navegador:** las islas (`src/components/islands/`) refrescan los datos con TanStack Query y
    comparten una sola petición (`src/lib/portaldeb/queries.tsx`).
 
-| Endpoint PortalDEB                                        | Uso                              |
-| --------------------------------------------------------- | -------------------------------- |
-| `GET /api/viveros/viveros?withLocation=1`                 | Mapa y lista de viveros          |
-| `GET /api/viveros/especies/disponibles?visibility=public` | Catálogo de especies             |
-| `GET /api/viveros/inventario`                             | Existencias por especie y vivero |
+| Endpoint PortalDEB         | Uso                                                 |
+| -------------------------- | --------------------------------------------------- |
+| `GET /api/arboles/resumen` | Especies, viveros y en qué viveros hay cada especie |
+
+Requiere `PORTALDEB_TOKEN`: token de un cliente API de PortalDEB con la ability `arboles:read`.
 
 ## Pendiente en PortalDEB
 
-- Endpoint público de disponibilidad (especies por vivero) **sin cantidades**, y restringir `/api/viveros/inventario`, que hoy expone las cantidades a cualquiera.
-- Formulario público de voluntarios (`enlaces.voluntarios` en `src/config/site.ts`).
-- Limitar `allowed_origins` en `config/cors.php` al dominio de este sitio.
+- Restringir `/api/viveros/inventario`, que expone las cantidades a cualquiera (el sitio ya no la usa).
+- Revisar `allowed_origins => ['*']` en `config/cors.php`: el sitio ya no necesita CORS (usa su propio proxy).
