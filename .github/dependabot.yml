@@ -2,6 +2,8 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    # Las actualizaciones entran por develop como cualquier cambio; main solo recibe PR desde develop.
+    target-branch: develop
     schedule:
       interval: weekly
     groups:
@@ -16,5 +18,6 @@ updates:
       - dependency-name: '@arcgis/core'
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule:
       interval: monthly
